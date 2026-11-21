@@ -1,9 +1,9 @@
 // Anzeige und Klicks. Die Regeln selbst stehen in logik.js, die Angaben in daten.js.
-import { JAHR, TAGE, KARTEN } from "./daten.js";
+import { JAHR, TAGE, KARTE } from "./daten.js";
 import { OEFFNET_UM, istOffen, lage, actVon, darfVorschau, vorschauZeit, stand, googleLink, beginn, uhrzeit } from "./logik.js";
 
 document.documentElement.classList.add("js");
-// Vorschau-Angaben in der Adresse (?zeit=, ?offen=, ?karte=, ?vorschau) zählen nur auf dem eigenen Rechner
+// Vorschau-Angaben in der Adresse (?zeit=, ?offen=, ?vorschau) zählen nur auf dem eigenen Rechner
 const frage = new URLSearchParams(darfVorschau(location.hostname) ? location.search : "");
 let JETZT = vorschauZeit(frage.get("zeit")) || new Date();
 const $ = (s) => document.querySelector(s);
@@ -60,15 +60,15 @@ function zeigeListe() {
 }
 
 const merc = (lat) => Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180));
-let karteJetzt = "innenstadt";
-function zeigeKarte(name) {
-  karteJetzt = name;
-  const k = KARTEN[name], feld = $("#kartenfeld");
+// Eine feste Ansicht der Innenstadt. Orte außerhalb hängen wie auf dem Poster als Pfeil am Rand.
+function zeigeKarte() {
+  const k = KARTE, feld = $("#kartenfeld");
   const bild = $("#kartenbild");
   bild.width = k.breite; bild.height = k.hoehe; bild.src = k.bild;
   feld.querySelectorAll(".nadel").forEach((e) => e.remove());
-  document.querySelectorAll(".wahl button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.karte === name));
   const B = feld.clientWidth, H = B * k.hoehe / k.breite;
+  // Breite Karte (Tablet, Rechner): Scheiben in voller Größe und entsprechend mehr Abstand. Handy: ein Viertel kleiner.
+  const gross = B >= 600; feld.classList.toggle("gross", gross);
   const punkte = TAGE.map((t) => {
     let x = (t.lon - k.west) / (k.ost - k.west), y = (merc(k.nord) - merc(t.lat)) / (merc(k.nord) - merc(k.sued));
     const draussen = x < 0.05 || x > 0.95 || y < 0.07 || y > 0.93;
@@ -79,7 +79,7 @@ function zeigeKarte(name) {
   // Wie auf dem Poster: Scheiben, die sich verdecken würden, rücken ein Stück auseinander
   for (let runde = 0; runde < 60; runde++) for (const a of punkte) for (const b of punkte) {
     if (a === b) continue;
-    const dx = b.x - a.x || 0.5, dy = b.y - a.y || 0.5, d = Math.hypot(dx, dy), soll = (a.heute || b.heute) ? 48 : (a.draussen || b.draussen) ? 44 : 38;
+    const dx = b.x - a.x || 0.5, dy = b.y - a.y || 0.5, d = Math.hypot(dx, dy), soll = gross ? ((a.heute || b.heute) ? 48 : (a.draussen || b.draussen) ? 44 : 38) : ((a.heute || b.heute) ? 38 : (a.draussen || b.draussen) ? 35 : 30);
     if (d < soll) { const s = (soll - d) / d / 2; if (!a.heute) { a.x -= dx * s; a.y -= dy * s; } if (!b.heute) { b.x += dx * s; b.y += dy * s; } }
   }
   for (const p of punkte) {
@@ -138,12 +138,18 @@ function streue(svg, saat) {
   for (const [x, y] of orte(svg.dataset.noten)) aus += `<text x="${x.toFixed(0)}" y="${y}" font-size="${(24 + z() * 12).toFixed(0)}" fill="#150f20" transform="rotate(${(z() * 40 - 20).toFixed(0)})" style="transform-box:fill-box;transform-origin:center">${z() < 0.5 ? "♪" : "♫"}</text>`;
   svg.innerHTML = aus;
 }
+// Ein paar Sterne auf der Karte, an festen Stellen abseits der Nadeln. Angaben: links, oben und Größe in Prozent der Karte, damit sie mit der Karte wachsen.
+function schmueckeKarte() {
+  let s = 11; const z = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  $("#kartenfeld .schmuck").insertAdjacentHTML("beforeend", [[2, 28, 6], [90, 6, 7], [3, 46, 5], [93, 60, 7], [58, 88, 8], [26, 90, 6]].map(([x, y, r]) =>
+    `<svg style="left:${x}%;top:${y}%;width:${(r * 0.9).toFixed(1)}%" viewBox="${-r * 1.5} ${-r * 1.5} ${r * 3} ${r * 3}"><g transform="rotate(${(z() * 60 - 30).toFixed(0)})">${stern(r, z)}</g></svg>`).join(""));
+}
 function stern(r, z = Math.random) {
   const p = Array.from({ length: 10 }, (_, i) => { const a = Math.PI * i / 5 - Math.PI / 2, l = (i % 2 ? r * 0.46 : r) * (0.9 + z() * 0.2); return `${(Math.cos(a) * l).toFixed(1)},${(Math.sin(a) * l).toFixed(1)}`; }).join(" ");
   return `<polygon points="${p}" fill="#f6c453" stroke="#150f20" stroke-width="1.8" stroke-linejoin="round"/><polygon points="${p}" fill="none" stroke="#150f20" stroke-width="1" stroke-linejoin="round" transform="translate(1.6 1.2) rotate(4)"/>`;
 }
 
-zeigeHeute(); zeigeListe(); zeigeKarte(frage.get("karte") || "innenstadt");
+zeigeHeute(); zeigeListe(); zeigeKarte(); schmueckeKarte();
 // Der Name wird erst nach dem Laden der Schrift richtig gemessen, und beim Drehen des Handys ändert sich der Platz
 passeOrteEin(); document.fonts.ready.then(passeOrteEin); window.addEventListener("resize", passeOrteEin);
 // iPhones zeigen den Gedrückt-Zustand (:active) nur, wenn es irgendeinen Berührungs-Lauscher gibt
@@ -156,10 +162,9 @@ document.addEventListener("click", (e) => {
   if (v) {
     JETZT = vorschauZeit(v.dataset.zeit) || new Date(); L = lage(JETZT);
     document.querySelectorAll("[data-zeit]").forEach((b) => b.setAttribute("aria-pressed", b === v));
-    zeigeHeute(); zeigeListe(); return zeigeKarte(karteJetzt);
+    zeigeHeute(); zeigeListe(); return zeigeKarte();
   }
   const n = e.target.closest("[data-n]"); if (n) return oeffne(+n.dataset.n);
-  const k = e.target.closest("[data-karte]"); if (k) return zeigeKarte(k.dataset.karte);
   // Schließen: der Knopf, ein Tipp neben das Türchen oder in den Streifen darüber (der sieht aus wie Hintergrund)
   if (e.target.closest("[data-zu]") || e.target.matches("#fenster, .tuerhuelle")) $("#fenster").close();
 });
@@ -175,7 +180,7 @@ function pruefeZeit() {
   const jetzt = new Date();
   if (stand(jetzt) === letzterStand) return;
   JETZT = jetzt; L = lage(JETZT); letzterStand = stand(jetzt);
-  zeigeHeute(); zeigeListe(); zeigeKarte(karteJetzt);
+  zeigeHeute(); zeigeListe(); zeigeKarte();
 }
 setInterval(pruefeZeit, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pruefeZeit(); });

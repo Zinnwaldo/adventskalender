@@ -50,7 +50,4 @@ export const ACTS = {
   22: "OAALE0M7ChsY"
 };
 /* ACTS-ENDE */
-export const KARTEN = {
-  innenstadt: { bild: "bilder/karte-innenstadt.jpg", breite: 1500, hoehe: 1350, nord: 53.64463782485651, sued: 53.615320925750595, west: 11.3818359375, ost: 11.436767578125 },
-  stadt: { bild: "bilder/karte-stadt.jpg", breite: 1300, hoehe: 1137, nord: 53.670680193472634, sued: 53.579461493732296, west: 11.337890625, ost: 11.513671875 }
-};
+export const KARTE = { bild: "bilder/karte-innenstadt.jpg", breite: 1500, hoehe: 1350, nord: 53.64463782485651, sued: 53.615320925750595, west: 11.3818359375, ost: 11.436767578125 };

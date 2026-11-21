@@ -37,7 +37,6 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 /* Knöpfe, die ohne JavaScript nichts tun würden, erscheinen dann gar nicht erst */
-html:not(.js) .wahl { display: none; }
 html { scroll-behavior: auto; }
 body { margin: 0; background: var(--petrol-tief); color: var(--creme); font: 19px/1.35 var(--text); letter-spacing: .01em; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
@@ -61,7 +60,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rueck .staub circle, .fuss .staub circle { opacity: .3; }
 /* Rückmeldung beim Antippen */
 .liste button:active, .nadel:active, .pfeilhuelle:active, .heute button.kopf:active { filter: brightness(1.2); }
-.strich:active, .zu:active, .wahl button:active { opacity: .6; }
+.strich:active, .zu:active { opacity: .6; }
 .innen { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
 
 .schwung { font-family: var(--schwung); font-weight: 400; color: var(--creme); line-height: 1; }
@@ -122,17 +121,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .liste .spielt { display: block; font-size: 17px; color: var(--creme); }
 
 /* ---------- Blatt 3: Karte ---------- */
-.kartenblatt { padding-left: 0; padding-right: 0; }
-.kartenblatt .titel, .kartenblatt .wahl { padding: 0 26px; }
-.wahl { display: flex; gap: 18px; margin-bottom: 6px; font-size: 21px; }
-.wahl button { all: unset; cursor: pointer; display: inline-block; box-sizing: border-box; min-height: 44px; padding: 9px 0; opacity: .75; }
-.wahl button[aria-pressed="true"] { color: var(--gold); opacity: 1; text-decoration: underline dashed 2px; text-underline-offset: 6px; }
+.kartenblatt { padding-left: 0; padding-right: 0; padding-bottom: 20px; } /* unten knapp, damit die Quellenzeile nah an der gestrichelten Linie steht */
+.kartenblatt .titel { padding: 0 26px; margin-bottom: 10px; position: relative; z-index: 2; }
+/* Das Einhorn hängt mit der Faust unten am "d" von "Stadt". Alle Maße in em, damit es mit der Überschrift wächst.
+   Die fette Schrift ist auf 80 % gestaucht; scaleX(1.25) hebt das für das Bild wieder auf. Drehpunkt ist die Faust.
+   Die Faust liegt im Bild bei 29 % der Breite und 8,8 % der Breite von oben. Daraus ergibt sich der Platz aus der Größe --w. */
+.titel .haenger { --w: 2.9em; position: absolute; width: var(--w); left: calc(3.43em - .29 * var(--w)); top: calc(.6em - .088 * var(--w)); height: auto; max-width: none; pointer-events: none; transform-origin: 29% 13%; transform: scaleX(1.25) rotate(7deg); }
 .karte { position: relative; }
-.karte img { width: 100%; -webkit-mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(transparent, #000 8%, #000 92%, transparent); }
+/* Schmuck wie Aufkleber auf der Karte: liegt unter den Nadeln, fängt keine Tipps ab und sitzt dort, wo keine Orte sind */
+.schmuck { position: absolute; inset: 0; pointer-events: none; }
+.schmuck img, .schmuck svg { position: absolute; height: auto; overflow: visible; }
+.schmuck svg { aspect-ratio: 1; }
+.schmuck .s-dino { left: 2%; top: 56%; width: 23%; transform: scaleX(-1) rotate(-5deg); } /* gespiegelt: er tanzt zur Stadt hin */
+/* Auf der breiten Karte wären die Figuren in dieser Größe zu mächtig */
+.karte.gross .s-dino { width: 15%; left: 4%; top: 60%; }
+/* Das ganze Blatt trägt den Nachtkarten-Grund wie der Seitenkopf. Die genaue Karte läuft oben und unten weich hinein, so entsteht keine Kante. */
+.karte > img { width: 100%; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
 /* Die Scheibe bleibt klein wie auf dem Poster, die Tippfläche darum ist 44 px groß */
-.nadel { position: absolute; transform: translate(-50%, -50%); border: 0; padding: 0; background: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; }
-.nadel.jetzt .scheibe { width: 46px; height: 46px; font-size: 28px; background: var(--gold); color: var(--tinte); box-shadow: 0 0 0 2px #2a1026, 0 0 0 9px rgba(246,196,83,.25), 0 0 30px 8px rgba(246,196,83,.6); }
-.nadel.rand .scheibe { border-radius: 0; width: 46px; height: 36px; box-shadow: none; clip-path: polygon(0 16%, 62% 16%, 62% 0, 100% 50%, 62% 100%, 62% 84%, 0 84%); padding-right: 10px; }
+/* Die Tippfläche ist rund. Eine eckige würde mit ihren Ecken die Mitte der Nachbarnadel überdecken. */
+.nadel { position: absolute; transform: translate(-50%, -50%); border: 0; padding: 0; background: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 50%; }
+/* Auf einer handybreiten Karte sind die Scheiben ein Viertel kleiner als in der Liste, damit sie die Stadt nicht zudecken.
+   Ist die Karte breit (Tablet, Rechner), setzt seite.js die Klasse "gross", und sie behalten die volle Größe. */
+.karte:not(.gross) .nadel .scheibe { width: 26px; height: 26px; font-size: 16px; }
+.nadel.jetzt .scheibe { background: var(--gold); color: var(--tinte); box-shadow: 0 0 0 2px #2a1026, 0 0 0 7px rgba(246,196,83,.25), 0 0 24px 6px rgba(246,196,83,.6); }
+.karte:not(.gross) .nadel.jetzt .scheibe { width: 35px; height: 35px; font-size: 21px; }
+.karte.gross .nadel.jetzt .scheibe { width: 46px; height: 46px; font-size: 28px; }
+.nadel.rand .scheibe { border-radius: 0; box-shadow: none; clip-path: polygon(0 16%, 62% 16%, 62% 0, 100% 50%, 62% 100%, 62% 84%, 0 84%); padding-right: 8px; }
+.karte:not(.gross) .nadel.rand .scheibe { width: 35px; height: 27px; }
+.karte.gross .nadel.rand .scheibe { width: 46px; height: 36px; padding-right: 10px; }
 .nadel.rand { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)); }
 .quelle { font-size: 13px; opacity: .7; padding: 0 26px; margin: 4px 0 0; }
 
@@ -207,6 +223,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold) !importan
   .heute .dino { width: 104px; }
   .heute .ort.lang { font-size: 22px; }
   .tuer .ort.lang { font-size: 26px; }
+  /* Schmale Karte: kleiner und gespiegelt. Es hängt dann nach links, wo keine Nadel sitzt. Der Drehpunkt bleibt die Faust. */
+  .titel .haenger { --w: 1.45em; transform: scaleX(-1.25) rotate(4deg); }
   .pfeil { font-size: 21px; padding-left: 18px; padding-right: 32px; }
 }
 
@@ -229,11 +247,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold) !importan
   .liste li { break-inside: avoid; }
   .titel .schwung { font-size: 44px; } .titel .fett { font-size: 64px; }
   .kartenblatt .innen { max-width: 900px; }
+  .kartenblatt { padding-bottom: 34px; }
+  /* Am Rechner ist die Karte schmaler als das Blatt. Deshalb läuft sie auch links und rechts weich aus. */
+  .karte > img { -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
   dialog { margin: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .nadel.jetzt .scheibe { animation: glimmen 2.6s ease-in-out infinite alternate; }
-  @keyframes glimmen { to { box-shadow: 0 0 0 2px #2a1026, 0 0 0 14px rgba(246,196,83,.12), 0 0 40px 12px rgba(246,196,83,.75); } }
+  @keyframes glimmen { to { box-shadow: 0 0 0 2px #2a1026, 0 0 0 11px rgba(246,196,83,.12), 0 0 30px 9px rgba(246,196,83,.75); } }
 }
 </style>
 </head>
@@ -349,14 +370,14 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold) !importan
 </section>
 
 <section class="blatt kartenblatt" id="karte">
+  <div class="grund" style="background-image:url(bilder/nacht-hoch.jpg)"></div>
   <svg class="staub" data-sterne="82:52 92:120" data-punkte="26" data-noten="70:96"></svg>
   <div class="innen">
-    <h2 class="titel"><span class="schwung">quer durch</span><span class="fett">die Stadt</span></h2>
-    <div class="wahl">
-      <button type="button" data-karte="innenstadt" aria-pressed="true">Innenstadt</button>
-      <button type="button" data-karte="stadt" aria-pressed="false">Ganze Stadt</button>
-    </div>
-    <div class="karte" id="kartenfeld"><img id="kartenbild" src="bilder/karte-innenstadt.jpg" width="1500" height="1350" loading="lazy" decoding="async" alt="Karte von Schwerin mit den Orten der Türchen"></div>
+    <h2 class="titel"><span class="schwung">quer durch</span><span class="fett">die Stadt<img class="sticker haenger" src="bilder/einhorn-troete.webp" width="300" height="204" loading="lazy" decoding="async" alt="" aria-hidden="true"></span></h2>
+    <div class="karte" id="kartenfeld"><img id="kartenbild" src="bilder/karte-innenstadt.jpg" width="1500" height="1350" loading="lazy" decoding="async" alt="Karte der Schweriner Innenstadt mit den Orten der Türchen">
+      <div class="schmuck" aria-hidden="true">
+        <img class="sticker s-dino" src="bilder/dino-tanzt.webp" width="300" height="386" loading="lazy" decoding="async" alt="">
+      </div></div>
     <p class="quelle">Karte: © OpenStreetMap-Mitwirkende</p>
   </div>
 </section>
