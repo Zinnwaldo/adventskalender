@@ -6,7 +6,7 @@ export const TAGE = [
   { n: 2,  ort: "Goethe-Gymnasium", adresse: "Johannes-R.-Becher-Straße 10, vor der Aula", lat: 53.637029, lon: 11.393113 },
   { n: 3,  ort: "Ärztehaus", adresse: "Rahlstedter Straße 29", lat: 53.647925, lon: 11.36507 },
   { n: 4,  ort: "Karl-Liebknecht-Platz", adresse: "Karl-Liebknecht-Platz 6", lat: 53.622907, lon: 11.404584 },
-  { n: 5,  ort: "Mueßer Holz", adresse: "Kepler Passage", lat: 53.591134, lon: 11.467235 },
+  { n: 5,  ort: "Mueßer Holz", adresse: "Keplerplatz", lat: 53.591134, lon: 11.467235 },
   { n: 6,  ort: "St. Anna", adresse: "Klosterstraße 26", lat: 53.627205, lon: 11.413004 },
   { n: 7,  ort: "Stephanus-Hof", adresse: "Körnerstraße 7", lat: 53.631752, lon: 11.4158 },
   { n: 8,  ort: "Kreativkaufhaus", adresse: "Klöresgang 5", lat: 53.629212, lon: 11.409166 },
@@ -30,24 +30,28 @@ export const TAGE = [
 // Nicht von Hand ändern: `node werkzeug/act.mjs 4 "Name"` trägt einen Act ein.
 /* ACTS-ANFANG */
 export const ACTS = {
-  1: "IB0AUiwaDAkdGwQeQzgADwYZARsVDRcdVBoDUigdEgsdAQ==",
+  1: "ORQXGwIGBB1UNAkeTjsRDwZYMhsAABELGFguExMNCQIR",
   2: "NjQiNTA=",
-  3: "JxYNBQYaDAARB0U5D6vTAB+20wIT",
+  3: "MBBFOQ+r0wAfttMCEw==",
+  4: "PBALFhEBDk4uAgQA",
+  5: "PxQXHUMgDAIQEAITEQw=",
   7: "PhQfCAIcBBY=",
   8: "PhQfCAgHCAy3yRYX",
   9: "NhkEAQwaBgYRBhEXEUgnDxoPDh0U",
   10: "JxYKHAYAAA8Q",
   11: "IxBFJhQH",
+  12: "MBAEAEM6CgwdGw==",
   13: "JxYNBQYaDABUBgwcBBw=",
-  14: "NhAEBxcBAxsYVSsdChsA",
+  14: "JxoLGwBINgsVEhAeDxs=",
   15: "JxwLFQYGRQMdAUUwBgYPDxkcCw==",
   16: "MgcAGwYaRS0cGhdSMAsNGREHDBw=",
-  17: "JhoEFkM8FwcEVSEHDA==",
+  17: "JhoEFhcaDB5UMRAd",
   18: "PxQBFgIcHw==",
-  19: "PBwLBgYaDQES",
-  20: "IB0AUiYJFxkdEhY=",
-  21: "PxQLBgwaAAc=",
-  22: "OAALE0M7ChsY"
+  19: "PBwLBgYaDQESVSMdDwM=",
+  20: "MRQXBQoPFg==",
+  21: "MBoIGQIGEQEGEAw=",
+  22: "OAALE0M7ChsY",
+  23: "JhoIF0MpEU4wFBIc"
 };
 /* ACTS-ENDE */
 export const KARTE = { bild: "bilder/karte-innenstadt.jpg", breite: 1500, hoehe: 1350, nord: 53.64463782485651, sued: 53.615320925750595, west: 11.3818359375, ost: 11.436767578125 };
