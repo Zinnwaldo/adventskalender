@@ -35,6 +35,7 @@ export const ACTS = {
   3: "MBBFOQ+r0wAfttMCEw==",
   4: "PBALFhEBDk4uAgQA",
   5: "PxQXHUMgDAIQEAITEQw=",
+  6: "IxwJHgpIIRwRAhY=",
   7: "PhQfCAIcBBY=",
   8: "PhQfCAgHCAy3yRYX",
   9: "NhkEAQwaBgYRBhEXEUgnDxoPDh0U",
