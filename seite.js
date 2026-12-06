@@ -160,7 +160,42 @@ function stern(r, z = Math.random) {
   return `<polygon points="${p}" fill="#f6c453" stroke="#150f20" stroke-width="1.8" stroke-linejoin="round"/><polygon points="${p}" fill="none" stroke="#150f20" stroke-width="1" stroke-linejoin="round" transform="translate(1.6 1.2) rotate(4)"/>`;
 }
 
-zeigeHeute(); zeigeListe(); zeigeKarte(); schmueckeKarte();
+// Liedtexte: Die Lieder stehen schon fertig in der Seite. Hier kommt nur die Bedienung dazu:
+// blättern, Stand anzeigen, zu einem Lied springen, Schrift größer stellen. Gemerkt wird davon nichts.
+function richteTexteEin() {
+  const bahn = $("#bahn"), lieder = bahn ? [...bahn.querySelectorAll(".lied")] : [];
+  if (!lieder.length) { $("#texte")?.setAttribute("hidden", ""); return; }
+  const titel = lieder.map((l) => l.querySelector("h3").textContent);
+  $("#liedpunkte").innerHTML = titel.map(() => "<span></span>").join("");
+  $("#liedwahl").innerHTML = titel.map((t, i) => `<button type="button" data-lied="${i}"></button>`).join("");
+  [...$("#liedwahl").children].forEach((b, i) => { b.textContent = titel[i]; });
+  $("#textleiste").hidden = false;
+  let jetzt = 0;
+  // Abstand von einem Lied zum nächsten (Kartenbreite plus Lücke)
+  const schritt = () => lieder.length > 1 ? lieder[1].offsetLeft - lieder[0].offsetLeft : bahn.clientWidth;
+  const markiere = (i) => {
+    jetzt = Math.max(0, Math.min(lieder.length - 1, i));
+    $("#liedstand").innerHTML = `<b>${jetzt + 1}</b> von ${lieder.length}`;
+    [...$("#liedpunkte").children].forEach((p, n) => p.classList.toggle("an", n === jetzt));
+    [...$("#liedwahl").children].forEach((b, n) => b.setAttribute("aria-current", n === jetzt));
+    $("#lied-zurueck").disabled = jetzt === 0; $("#lied-weiter").disabled = jetzt === lieder.length - 1;
+    bahn.style.height = lieder[jetzt].offsetHeight + "px"; // die Karte ist so hoch wie ihr Lied, nicht wie das längste
+  };
+  const zeige = (i) => { markiere(i); bahn.scrollTo({ left: jetzt * schritt() }); };
+  let warte;
+  bahn.addEventListener("scroll", () => { clearTimeout(warte); warte = setTimeout(() => markiere(Math.round(bahn.scrollLeft / schritt())), 80); }, { passive: true });
+  $("#lied-zurueck").addEventListener("click", () => zeige(jetzt - 1));
+  $("#lied-weiter").addEventListener("click", () => zeige(jetzt + 1));
+  $("#liedwahl").addEventListener("click", (e) => { const b = e.target.closest("[data-lied]"); if (b) { zeige(+b.dataset.lied); $("#texte").scrollIntoView(); } });
+  bahn.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); zeige(jetzt + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); zeige(jetzt - 1); } });
+  const stufen = [23, 27, 20]; let stufe = 0;
+  $("#liedschrift").addEventListener("click", () => { stufe = (stufe + 1) % stufen.length; $("#texte").style.setProperty("--liedschrift", stufen[stufe] + "px"); markiere(jetzt); });
+  window.addEventListener("resize", () => { markiere(jetzt); bahn.scrollLeft = jetzt * schritt(); });
+  document.fonts.ready.then(() => markiere(jetzt));
+  markiere(0);
+}
+
+zeigeHeute(); zeigeListe(); zeigeKarte(); schmueckeKarte(); richteTexteEin();
 // Der Name wird erst nach dem Laden der Schrift richtig gemessen, und beim Drehen des Handys ändert sich der Platz
 passeOrteEin(); document.fonts.ready.then(passeOrteEin); window.addEventListener("resize", passeOrteEin);
 // iPhones zeigen den Gedrückt-Zustand (:active) nur, wenn es irgendeinen Berührungs-Lauscher gibt

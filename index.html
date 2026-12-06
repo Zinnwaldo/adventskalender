@@ -167,6 +167,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .strich { all: unset; cursor: pointer; display: inline-block; box-sizing: border-box; min-height: 44px; padding: 9px 0; color: var(--gold); font-size: 20px; text-decoration: underline dashed 2px; text-underline-offset: 6px; }
 .tuer .merken { margin-top: 9px; max-width: 62%; }
 .tuer .film { margin-top: 8px; }
+/* Liedtexte zum Mitsingen: ein Lied je Karte, zur Seite wischen */
+.texte .innen { max-width: 620px; }
+.texte .vorwort { margin-bottom: 16px; }
+.texte .leiste { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.texte .leiste[hidden] { display: none; }
+.texte .leiste button { all: unset; cursor: pointer; box-sizing: border-box; display: grid; place-items: center; height: 44px; }
+.texte .leiste .blaettern { width: 44px; border-radius: 50%; background: var(--gold); color: var(--tinte); box-shadow: 0 0 0 2px #2a1026, 0 3px 8px rgba(0,0,0,.45); }
+.texte .blaettern svg { width: 14px; height: 14px; fill: currentColor; }
+.texte .blaettern:disabled { opacity: .35; cursor: default; }
+.texte .stand { flex: 1; text-align: center; font-size: 20px; }
+.texte .stand b { color: var(--gold); font-weight: 500; }
+.texte .leiste .groesse { padding: 0 15px; border-radius: 99px; background: rgba(21,15,32,.45); font-size: 20px; }
+.texte .leiste button:active, .liedwahl button:active { opacity: .6; }
+.bahn { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.bahn::-webkit-scrollbar { display: none; }
+.lied { flex: 0 0 100%; box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; }
+.liedblatt { background: rgba(21,15,32,.42); border-radius: 18px; padding: 20px 20px 24px; }
+.lied h3 { margin: 0 0 12px; font: 400 30px/1.05 var(--fett); color: var(--gold); }
+.lied .herkunft { margin: -6px 0 14px; font-size: 16px; opacity: .8; }
+.strophe { display: grid; grid-template-columns: 26px minmax(0, 1fr); margin: 0 0 18px; font-size: var(--liedschrift, 23px); line-height: 1.38; }
+.strophe:last-child { margin-bottom: 0; }
+.strophe .nr { font-family: var(--fett); color: var(--gold); font-size: .8em; padding-top: .12em; }
+.strophe p { margin: 0; overflow-wrap: break-word; }
+.liedpunkte { display: flex; justify-content: center; gap: 9px; padding-top: 16px; }
+.liedpunkte span { width: 11px; height: 11px; border-radius: 50%; background: rgba(253,238,221,.35); }
+.liedpunkte span.an { background: var(--gold); transform: scale(1.3); }
+.liedwahl { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; }
+.liedwahl button { all: unset; cursor: pointer; box-sizing: border-box; min-height: 44px; display: inline-grid; place-items: center; padding: 4px 15px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(253,238,221,.6); font-size: 18px; }
+.liedwahl button[aria-current="true"] { background: var(--gold); color: var(--tinte); box-shadow: 0 0 0 2px #2a1026; }
 /* Verweis auf das Video eines vergangenen Abends: goldener Knopf, in der Liste dazu ein Abspielzeichen an der Scheibe */
 .videoknopf { display: inline-block; padding: 6px 0; text-decoration: none; position: relative; z-index: 2; }
 .videoknopf > span { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; box-sizing: border-box; padding: 2px 16px 3px 13px; border-radius: 99px; background: var(--gold); color: var(--tinte); font-size: 19px; font-weight: 500; line-height: 1; white-space: nowrap; box-shadow: 0 0 0 2px #2a1026, 0 3px 8px rgba(0,0,0,.45); }
@@ -272,6 +301,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold) !importan
   dialog { margin: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .bahn { scroll-behavior: smooth; transition: height .25s ease; }
   .nadel.jetzt .scheibe { animation: glimmen 2.6s ease-in-out infinite alternate; }
   @keyframes glimmen { to { box-shadow: 0 0 0 2px #2a1026, 0 0 0 11px rgba(246,196,83,.12), 0 0 30px 9px rgba(246,196,83,.75); } }
 }
@@ -409,9 +439,57 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold) !importan
       <li>Um 19 Uhr geht es los, nach einer guten Stunde ist Schluss. Nur am Sonntag, 13. Dezember, beginnt es schon um 17 Uhr.</li>
       <li>Gespielt wird draußen. Zieh dich warm an.</li>
       <li>Der Eintritt ist frei. Du brauchst keine Karte und keine Anmeldung.</li>
-      <li>Mitsingen ist ausdrücklich erwünscht.</li>
+      <li>Mitsingen ist ausdrücklich erwünscht. <a class="strich zutexten" href="#texte">Zu den Texten</a></li>
     </ul>
     <img class="duett" src="bilder/duett.webp" width="500" height="339" loading="lazy" decoding="async" alt="">
+  </div>
+</section>
+
+<section class="blatt texte" id="texte">
+  <div class="innen">
+    <h2 class="titel"><span class="schwung">zum Mitsingen</span><span class="fett">die Texte</span></h2>
+    <p class="vorwort">Hier stehen die Lieder zum Mitsingen. Wisch zur Seite, dann kommt das nächste.</p>
+    <div class="leiste" id="textleiste" hidden>
+      <button type="button" class="blaettern" id="lied-zurueck" aria-label="Vorheriges Lied"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8 .8v8.4L1 5z"/></svg></button>
+      <span class="stand" id="liedstand" aria-live="polite"></span>
+      <button type="button" class="groesse" id="liedschrift" aria-label="Schrift größer oder kleiner">A+</button>
+      <button type="button" class="blaettern" id="lied-weiter" aria-label="Nächstes Lied"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 .8v8.4L9 5z"/></svg></button>
+    </div>
+    <div class="bahn" id="bahn" tabindex="0" aria-label="Liedtexte, zur Seite wischen"><!-- TEXTE-ANFANG -->
+      <article class="lied" aria-label="Sind die Lichter angezündet"><div class="liedblatt"><h3>Sind die Lichter angezündet</h3>
+        <div class="strophe"><span class="nr">1.</span><p>Sind die Lichter angezündet,<br>Freude zieht in jeden Raum.<br>Weihnachtsfreude wird verkündet,<br>Unter jedem Lichterbaum.<br>Leuchte Licht mit hellem Schein,<br>Überall, überall soll Freude sein.</p></div>
+        <div class="strophe"><span class="nr">2.</span><p>Süße Dinge schöne Gaben,<br>Gehen nun von Hand zu Hand,<br>Jedes Kind soll Freude haben,<br>Jedes Kind in jedem Land.<br>Leuchte Licht mit hellem Schein<br>Überall, überall soll Freude sein.</p></div>
+        <div class="strophe"><span class="nr">3.</span><p>Sind die Lichter angezündet,<br>Rings ist jeder Raum erhellt.<br>Weihnachtsfriede wird verkündet,<br>Zieht hinaus in alle Welt.<br>Leuchte Licht mit hellem Schein,<br>Überall, überall soll Friede sein.</p></div>
+      </div></article>
+      <article class="lied" aria-label="O Tannenbaum"><div class="liedblatt"><h3>O Tannenbaum</h3>
+        <div class="strophe"><span class="nr">1.</span><p>O Tannenbaum, o Tannenbaum<br>Wie grün sind deine Blätter<br>Du grünst nicht nur zur Sommerzeit<br>Nein auch im Winter wenn es schneit<br>O Tannenbaum, o Tannenbaum<br>Wie treu sind deine Blätter</p></div>
+        <div class="strophe"><span class="nr">2.</span><p>O Tannenbaum, o Tannenbaum<br>Du kannst mir sehr gefallen<br>Wie oft hat nicht zur Weihnachtszeit<br>Ein Baum von dir mich hoch erfreut<br>O Tannenbaum, o Tannenbaum<br>Du kannst mir sehr gefallen</p></div>
+        <div class="strophe"><span class="nr">3.</span><p>O Tannenbaum, o Tannenbaum<br>Dein Kleid will mich was lehren<br>Die Hoffnung und Beständigkeit<br>Gibt Mut und Kraft zu jeder Zeit<br>O Tannenbaum, o Tannenbaum<br>Dein Kleid will mich was lehren</p></div>
+      </div></article>
+      <article class="lied" aria-label="Stille Nacht"><div class="liedblatt"><h3>Stille Nacht</h3>
+        <div class="strophe"><span class="nr">1.</span><p>Stille Nacht, heilige Nacht!<br>Alles schläft, einsam wacht<br>Nur das traute, hochheilige Paar.<br>Holder Knabe im lockigen Haar,<br>Schlaf in himmlischer Ruh,<br>Schlaf in himmlischer Ruh.</p></div>
+        <div class="strophe"><span class="nr">2.</span><p>Stille Nacht, heilige Nacht,<br>Hirten erst kundgemacht!<br>durch der Engel Halleluja<br>tönt es laut von Ferne und Nah:<br>Christ, der Retter ist da!<br>Christ, der Retter ist da!</p></div>
+        <div class="strophe"><span class="nr">3.</span><p>Stille Nacht, heilige Nacht!<br>Gottes Sohn, o wie lacht<br>Lieb aus deinem göttlichen Mund,<br>Da uns schlägt die rettende Stund,<br>Christ, in deiner Geburt,<br>Christ, in deiner Geburt.</p></div>
+      </div></article>
+      <article class="lied" aria-label="Alle Jahre wieder"><div class="liedblatt"><h3>Alle Jahre wieder</h3>
+        <div class="strophe"><span class="nr">1.</span><p>Alle Jahre wieder<br>kommt das Christuskind<br>auf die Erde nieder,<br>wo wir Menschen sind.</p></div>
+        <div class="strophe"><span class="nr">2.</span><p>Kehrt mit seinem Segen<br>ein in jedes Haus,<br>geht auf allen Wegen<br>mit uns ein und aus.</p></div>
+        <div class="strophe"><span class="nr">3.</span><p>Steht auch mir zur Seite<br>still und unerkannt,<br>daß es treu mich leite<br>an der lieben Hand.</p></div>
+        <div class="strophe"><span class="nr">4.</span><p>Sagt den Menschen allen,<br>daß ein Vater ist,<br>dem sie wohlgefallen,<br>der sie nicht vergisst.</p></div>
+      </div></article>
+      <article class="lied" aria-label="Süßer die Glocken nie klingen"><div class="liedblatt"><h3>Süßer die Glocken nie klingen</h3>
+        <div class="strophe"><span class="nr">1.</span><p>Süßer die Glocken nie klingen<br>als zu der Weihnachtszeit,<br>’s ist, als ob Engelein singen<br>wieder von Frieden und Freud’.<br>|: Wie sie gesungen in seliger Nacht, :|<br>Glocken mit heiligem Klang,<br>klinget die Erde entlang!</p></div>
+        <div class="strophe"><span class="nr">2.</span><p>O, wenn die Glocken erklingen,<br>schnell sie das Christkindlein hört:<br>Tut sich vom Himmel dann schwingen<br>eilig hernieder zur Erd’.<br>|: Segnet den Vater, die Mutter, das Kind, :|<br>Glocken mit heiligem Klang,<br>klinget die Erde entlang!</p></div>
+        <div class="strophe"><span class="nr">3.</span><p>Klinget mit lieblichem Schalle<br>über die Meere noch weit,<br>dass sich erfreuen doch alle<br>seliger Weihnachtszeit.<br>|: Alle aufjauchzen mit herrlichem Sang! :|<br>Glocken mit heiligem Klang,<br>klinget die Erde entlang!</p></div>
+      </div></article>
+      <article class="lied" aria-label="Leise rieselt der Schnee"><div class="liedblatt"><h3>Leise rieselt der Schnee</h3>
+        <div class="strophe"><span class="nr">1.</span><p>Leise rieselt der Schnee,<br>Still und starr liegt der See,<br>Weihnachtlich glänzet der Wald:<br>Freue Dich, Christkind kommt bald.</p></div>
+        <div class="strophe"><span class="nr">2.</span><p>In den Herzen ist’s warm,<br>Still schweigt Kummer und Harm,<br>Sorge des Lebens verhallt:<br>Freue Dich, Christkind kommt bald.</p></div>
+        <div class="strophe"><span class="nr">3.</span><p>Bald ist heilige Nacht;<br>Chor der Engel erwacht;<br>Horch’ nur, wie lieblich es schallt:<br>Freue Dich, Christkind kommt bald.</p></div>
+      </div></article>
+<!-- TEXTE-ENDE --></div>
+    <div class="liedpunkte" id="liedpunkte" aria-hidden="true"></div>
+    <div class="liedwahl" id="liedwahl"></div>
   </div>
 </section>
 </main>
