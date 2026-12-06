@@ -161,38 +161,54 @@ function stern(r, z = Math.random) {
 }
 
 // Liedtexte: Die Lieder stehen schon fertig in der Seite. Hier kommt nur die Bedienung dazu:
-// blättern, Stand anzeigen, zu einem Lied springen, Schrift größer stellen. Gemerkt wird davon nichts.
+// blättern, zu einem Lied springen, Schrift größer stellen. Gemerkt wird davon nichts.
+// Die Lieder laufen im Kreis: Vor dem ersten liegt ein Doppel des letzten, hinter dem letzten ein Doppel des ersten.
+// Bleibt die Bahn auf einem Doppel stehen, springt sie unbemerkt auf das echte Lied.
 function richteTexteEin() {
   const bahn = $("#bahn"), lieder = bahn ? [...bahn.querySelectorAll(".lied")] : [];
   if (!lieder.length) { $("#texte")?.setAttribute("hidden", ""); return; }
-  const titel = lieder.map((l) => l.querySelector("h3").textContent);
+  const n = lieder.length, titel = lieder.map((l) => l.querySelector("h3").textContent);
   $("#liedpunkte").innerHTML = titel.map(() => "<span></span>").join("");
   $("#liedwahl").innerHTML = titel.map((t, i) => `<button type="button" data-lied="${i}"></button>`).join("");
   [...$("#liedwahl").children].forEach((b, i) => { b.textContent = titel[i]; });
   $("#textleiste").hidden = false;
+  const doppel = (l) => { const d = l.cloneNode(true); d.classList.add("doppel"); d.setAttribute("aria-hidden", "true"); d.inert = true; d.removeAttribute("aria-label"); return d; };
+  if (n > 1) { bahn.prepend(doppel(lieder[n - 1])); bahn.append(doppel(lieder[0])); }
+  const versatz = n > 1 ? 1 : 0; // so viele Karten liegen vor dem ersten echten Lied
+  // Abstand von einer Karte zur nächsten (Kartenbreite plus Lücke)
+  const schritt = () => n > 1 ? lieder[1].offsetLeft - lieder[0].offsetLeft : bahn.clientWidth;
+  const sofort = (platz) => bahn.scrollTo({ left: platz * schritt(), behavior: "instant" });
   let jetzt = 0;
-  // Abstand von einem Lied zum nächsten (Kartenbreite plus Lücke)
-  const schritt = () => lieder.length > 1 ? lieder[1].offsetLeft - lieder[0].offsetLeft : bahn.clientWidth;
   const markiere = (i) => {
-    jetzt = Math.max(0, Math.min(lieder.length - 1, i));
-    $("#liedstand").innerHTML = `<b>${jetzt + 1}</b> von ${lieder.length}`;
-    [...$("#liedpunkte").children].forEach((p, n) => p.classList.toggle("an", n === jetzt));
-    [...$("#liedwahl").children].forEach((b, n) => b.setAttribute("aria-current", n === jetzt));
-    $("#lied-zurueck").disabled = jetzt === 0; $("#lied-weiter").disabled = jetzt === lieder.length - 1;
+    jetzt = ((i % n) + n) % n;
+    [...$("#liedpunkte").children].forEach((p, k) => p.classList.toggle("an", k === jetzt));
+    [...$("#liedwahl").children].forEach((b, k) => b.setAttribute("aria-current", k === jetzt));
     bahn.style.height = lieder[jetzt].offsetHeight + "px"; // die Karte ist so hoch wie ihr Lied, nicht wie das längste
   };
-  const zeige = (i) => { markiere(i); bahn.scrollTo({ left: jetzt * schritt() }); };
+  // platz zählt die Karten samt Doppeln: 0 ist das Doppel des letzten Lieds, n + 1 das Doppel des ersten
+  const gehe = (platz) => { markiere(platz - versatz); bahn.scrollTo({ left: platz * schritt() }); };
+  const angekommen = () => {
+    const platz = Math.round(bahn.scrollLeft / schritt());
+    markiere(platz - versatz);
+    if (n > 1 && (platz === 0 || platz === n + 1)) sofort(jetzt + versatz);
+  };
   let warte;
-  bahn.addEventListener("scroll", () => { clearTimeout(warte); warte = setTimeout(() => markiere(Math.round(bahn.scrollLeft / schritt())), 80); }, { passive: true });
-  $("#lied-zurueck").addEventListener("click", () => zeige(jetzt - 1));
-  $("#lied-weiter").addEventListener("click", () => zeige(jetzt + 1));
-  $("#liedwahl").addEventListener("click", (e) => { const b = e.target.closest("[data-lied]"); if (b) { zeige(+b.dataset.lied); $("#texte").scrollIntoView(); } });
-  bahn.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); zeige(jetzt + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); zeige(jetzt - 1); } });
-  const stufen = [23, 27, 20]; let stufe = 0;
-  $("#liedschrift").addEventListener("click", () => { stufe = (stufe + 1) % stufen.length; $("#texte").style.setProperty("--liedschrift", stufen[stufe] + "px"); markiere(jetzt); });
-  window.addEventListener("resize", () => { markiere(jetzt); bahn.scrollLeft = jetzt * schritt(); });
-  document.fonts.ready.then(() => markiere(jetzt));
-  markiere(0);
+  bahn.addEventListener("scroll", () => { clearTimeout(warte); warte = setTimeout(angekommen, 100); }, { passive: true });
+  $("#lied-zurueck").addEventListener("click", () => gehe(jetzt + versatz - 1));
+  $("#lied-weiter").addEventListener("click", () => gehe(jetzt + versatz + 1));
+  $("#liedwahl").addEventListener("click", (e) => { const b = e.target.closest("[data-lied]"); if (b) { gehe(+b.dataset.lied + versatz); $("#texte").scrollIntoView(); } });
+  bahn.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); gehe(jetzt + versatz + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); gehe(jetzt + versatz - 1); } });
+  let gross = false;
+  $("#liedschrift").addEventListener("click", (e) => {
+    gross = !gross;
+    $("#texte").style.setProperty("--liedschrift", gross ? "27px" : "23px");
+    e.currentTarget.textContent = gross ? "Text verkleinern" : "Text vergrößern";
+    markiere(jetzt);
+  });
+  const richte = () => { markiere(jetzt); sofort(jetzt + versatz); };
+  window.addEventListener("resize", richte);
+  document.fonts.ready.then(richte);
+  richte();
 }
 
 zeigeHeute(); zeigeListe(); zeigeKarte(); schmueckeKarte(); richteTexteEin();

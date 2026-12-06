@@ -170,15 +170,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Liedtexte zum Mitsingen: ein Lied je Karte, zur Seite wischen */
 .texte .innen { max-width: 620px; }
 .texte .vorwort { margin-bottom: 16px; }
-.texte .leiste { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.texte .leiste { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
 .texte .leiste[hidden] { display: none; }
 .texte .leiste button { all: unset; cursor: pointer; box-sizing: border-box; display: grid; place-items: center; height: 44px; }
 .texte .leiste .blaettern { width: 44px; border-radius: 50%; background: var(--gold); color: var(--tinte); box-shadow: 0 0 0 2px #2a1026, 0 3px 8px rgba(0,0,0,.45); }
 .texte .blaettern svg { width: 14px; height: 14px; fill: currentColor; }
-.texte .blaettern:disabled { opacity: .35; cursor: default; }
-.texte .stand { flex: 1; text-align: center; font-size: 20px; }
-.texte .stand b { color: var(--gold); font-weight: 500; }
-.texte .leiste .groesse { padding: 0 15px; border-radius: 99px; background: rgba(21,15,32,.45); font-size: 20px; }
+.texte .leiste .groesse { padding: 0 18px; white-space: nowrap; border-radius: 99px; background: rgba(21,15,32,.45); font-size: 20px; }
 .texte .leiste button:active, .liedwahl button:active { opacity: .6; }
 .bahn { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .bahn::-webkit-scrollbar { display: none; }
@@ -451,8 +448,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold) !importan
     <p class="vorwort">Hier stehen die Lieder zum Mitsingen. Wisch zur Seite, dann kommt das nächste.</p>
     <div class="leiste" id="textleiste" hidden>
       <button type="button" class="blaettern" id="lied-zurueck" aria-label="Vorheriges Lied"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8 .8v8.4L1 5z"/></svg></button>
-      <span class="stand" id="liedstand" aria-live="polite"></span>
-      <button type="button" class="groesse" id="liedschrift" aria-label="Schrift größer oder kleiner">A+</button>
+      <button type="button" class="groesse" id="liedschrift">Text vergrößern</button>
       <button type="button" class="blaettern" id="lied-weiter" aria-label="Nächstes Lied"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 .8v8.4L9 5z"/></svg></button>
     </div>
     <div class="bahn" id="bahn" tabindex="0" aria-label="Liedtexte, zur Seite wischen"><!-- TEXTE-ANFANG -->
