@@ -47,15 +47,25 @@ function zeigeHeute() {
   passeEin($("#heute .ort"));
 }
 
+// Nach dem Abend: Verweis auf das Video bei YouTube. Nur ein Link, kein eingebetteter Player,
+// damit YouTube erst ins Spiel kommt, wenn jemand darauf tippt.
+const DREIECK = `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 .8v8.4L9 5z"/></svg>`;
+function videoknopf(t) {
+  return t.video ? `<a class="videoknopf" href="${t.video}" target="_blank" rel="noopener" aria-label="Video vom ${t.n}. Dezember ansehen, öffnet YouTube"><span>${DREIECK}Video ansehen</span></a>` : "";
+}
+
 function zeigeListe() {
   $("#liste").innerHTML = TAGE.map((t) => {
     const heute = L.phase === "laeuft" && t.n === L.n;
     const war = L.phase === "nach" || (L.phase === "laeuft" && t.n < L.n);
     const name = actVon(t.n, JETZT);
     const spielt = name ? `<span class="spielt">${war ? "Es spielte" : "Es spielt"} ${name}</span>` : "";
-    return `<li class="${heute ? "jetzt" : war ? "war" : ""}"><button type="button" data-n="${t.n}">${scheibe(t.n)}
+    const video = war ? videoknopf(t) : "";
+    // Mit Video trägt die Scheibe ein kleines Abspielzeichen
+    const nummer = video ? `<span class="mitfilm">${scheibe(t.n)}<span class="abz" aria-hidden="true">${DREIECK}</span></span>` : scheibe(t.n);
+    return `<li class="${heute ? "jetzt" : war ? "war" : ""}${video ? " film" : ""}"><button type="button" data-n="${t.n}">${nummer}
       <span><span class="name">${t.ort}</span><span class="adr">${t.adresse}${t.uhr ? ", " + uhrzeit(t) : ""}</span>${spielt}</span>
-      <span class="tag">${heute ? (L.morgen ? "morgen" : "heute") : wochentag(t.n) + " " + t.n + ".12."}</span></button></li>`;
+      <span class="tag">${heute ? (L.morgen ? "morgen" : "heute") : wochentag(t.n) + " " + t.n + ".12."}</span></button>${video}</li>`;
   }).join("");
 }
 
@@ -106,12 +116,13 @@ function oeffne(n) {
   const merken = war ? "" : `<p class="merken"><span class="wozu">In den Kalender eintragen:</span>
       <a class="strich" href="${googleLink(t)}" target="_blank" rel="noopener">Google Kalender</a>
       <a class="strich" href="kalender/adventskalender-tuerchen-${n}.ics">Apple, Outlook und andere</a></p>`;
+  const video = war ? videoknopf(t) : "";
   $("#fenster").innerHTML = `<div class="tuerhuelle" tabindex="-1">${scheibe(n, "riesig")}<div class="tuer">
     <button class="zu" type="button" data-zu>schließen</button>
     <span class="schwung datum">${wochentag(n, true)}, ${n}. Dezember</span>
     <span class="fett ort ${langerOrt(t)}" id="tuer-ort">${t.ort}</span>
     <p>${t.adresse}</p><p>${uhrzeit(t)}, Eintritt frei, eine gute Stunde</p>
-    ${inhalt}${pfeil(t)}
+    ${inhalt}${video ? `<p class="film">${video}</p>` : ""}${pfeil(t)}
     ${merken}
     <img class="figur" src="bilder/${figuren[n % figuren.length]}.webp" alt=""></div></div>`;
   $("#fenster").showModal();
