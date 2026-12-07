@@ -9,7 +9,7 @@ export const TAGE = [
   { n: 3,  ort: "Ärztehaus", adresse: "Rahlstedter Straße 29", lat: 53.647925, lon: 11.36507, video: "https://youtube.com/shorts/HA8hxRpqhhg" },
   { n: 4,  ort: "Karl-Liebknecht-Platz", adresse: "Karl-Liebknecht-Platz 6", lat: 53.622907, lon: 11.404584, video: "https://youtube.com/shorts/07hjV5W4ih4" },
   { n: 5,  ort: "Mueßer Holz", adresse: "Keplerplatz", lat: 53.591134, lon: 11.467235, video: "https://youtube.com/shorts/JEEHbIK_HGw" },
-  { n: 6,  ort: "St. Anna", adresse: "Klosterstraße 26", lat: 53.627205, lon: 11.413004 },
+  { n: 6,  ort: "St. Anna", adresse: "Klosterstraße 26", lat: 53.627205, lon: 11.413004, video: "https://youtube.com/shorts/gvAMJuT-IuY" },
   { n: 7,  ort: "Stephanus-Hof", adresse: "Körnerstraße 7", lat: 53.631752, lon: 11.4158 },
   { n: 8,  ort: "Kreativkaufhaus", adresse: "Klöresgang 5", lat: 53.629212, lon: 11.409166 },
   { n: 9,  ort: "Demmlerplatz", adresse: "Demmlerplatz 1", lat: 53.631281, lon: 11.399823 },
