@@ -12,7 +12,7 @@ export const TAGE = [
   { n: 6,  ort: "St. Anna", adresse: "Klosterstraße 26", lat: 53.627205, lon: 11.413004, video: "https://youtube.com/shorts/gvAMJuT-IuY" },
   { n: 7,  ort: "Stephanus-Hof", adresse: "Körnerstraße 7", lat: 53.631752, lon: 11.4158, video: "https://youtube.com/shorts/7U-4q4_7YYk" },
   { n: 8,  ort: "Kreativkaufhaus", adresse: "Klöresgang 5", lat: 53.629212, lon: 11.409166, video: "https://youtube.com/shorts/HA9-AOjCApI" },
-  { n: 9,  ort: "Demmlerplatz", adresse: "Demmlerplatz 1", lat: 53.631281, lon: 11.399823 },
+  { n: 9,  ort: "Demmlerplatz", adresse: "Demmlerplatz 1", lat: 53.631281, lon: 11.399823, video: "https://youtube.com/shorts/N8WurqEd8X8" },
   { n: 10, ort: "PAUL Holzwerkstatt", adresse: "Hof der Werderstraße 19a", lat: 53.636233, lon: 11.421565 },
   { n: 11, ort: "Nachbarschaftstreff Weststadt", adresse: "Lessingstraße 26a", lat: 53.634552, lon: 11.392194 },
   { n: 12, ort: "Hof Familie Scharf", adresse: "Hof in der Bornhövedstraße 58", lat: 53.634369, lon: 11.427547 },
