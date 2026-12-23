@@ -20,12 +20,12 @@ export const TAGE = [
   { n: 14, ort: "Alte Post", adresse: "vor der Alten Post am Berliner Platz 4", lat: 53.598463, lon: 11.448603, video: "https://youtube.com/shorts/6x0rCr3j108" },
   { n: 15, ort: "Paulskirche", adresse: "Am Packhof 8", lat: 53.632027, lon: 11.40845, video: "https://youtube.com/shorts/nf0nuhyK8LA" },
   { n: 16, ort: "Skatepark Lankow", adresse: "Ratzeburger Straße 44", lat: 53.651721, lon: 11.360642, video: "https://youtube.com/shorts/8T2UlGk-4U4" },
-  { n: 17, ort: "Flotte Weihnachten", adresse: "Werderstraße 140", lat: 53.626226, lon: 11.419558 },
-  { n: 18, ort: "Taschengarten Münzstraße", adresse: "Münzstraße / Fischerstraße", lat: 53.630729, lon: 11.418075 },
-  { n: 19, ort: "Freilichtmuseum", adresse: "Alte Crivitzer Landstraße 13", lat: 53.600172, lon: 11.478685 },
-  { n: 20, ort: "Hotel Speicher", adresse: "Uferpromenade", lat: 53.641334, lon: 11.419895 },
-  { n: 21, ort: "Domportal", adresse: "Am Dom", lat: 53.629723, lon: 11.414431 },
-  { n: 22, ort: "Café Löwenherz", adresse: "Obotritenring 245", lat: 53.624598, lon: 11.400154 },
+  { n: 17, ort: "Flotte Weihnachten", adresse: "Werderstraße 140", lat: 53.626226, lon: 11.419558, video: "https://youtube.com/shorts/6M01qsIZmuU" },
+  { n: 18, ort: "Taschengarten Münzstraße", adresse: "Münzstraße / Fischerstraße", lat: 53.630729, lon: 11.418075, video: "https://youtube.com/shorts/A6sUIe0Rx1E" },
+  { n: 19, ort: "Freilichtmuseum", adresse: "Alte Crivitzer Landstraße 13", lat: 53.600172, lon: 11.478685, video: "https://youtube.com/shorts/Df1m4i1kJe0" },
+  { n: 20, ort: "Hotel Speicher", adresse: "Uferpromenade", lat: 53.641334, lon: 11.419895, video: "https://youtube.com/shorts/jK_VdQAax4A" },
+  { n: 21, ort: "Domportal", adresse: "Am Dom", lat: 53.629723, lon: 11.414431, video: "https://youtube.com/shorts/_3UZ2KnoB1w" },
+  { n: 22, ort: "Café Löwenherz", adresse: "Obotritenring 245", lat: 53.624598, lon: 11.400154, video: "https://youtube.com/shorts/IKCU9rRZAxw" },
   { n: 23, ort: "Ziegenmarkt", adresse: "Ziegenmarkt 11", lat: 53.632128, lon: 11.41994 }
 ];
 // Wer spielt, steht hier verschleiert, damit weder Suchmaschinen noch ein flüchtiger Blick es vorab verraten.
