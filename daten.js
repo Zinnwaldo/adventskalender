@@ -26,7 +26,7 @@ export const TAGE = [
   { n: 20, ort: "Hotel Speicher", adresse: "Uferpromenade", lat: 53.641334, lon: 11.419895, video: "https://youtube.com/shorts/jK_VdQAax4A" },
   { n: 21, ort: "Domportal", adresse: "Am Dom", lat: 53.629723, lon: 11.414431, video: "https://youtube.com/shorts/_3UZ2KnoB1w" },
   { n: 22, ort: "Café Löwenherz", adresse: "Obotritenring 245", lat: 53.624598, lon: 11.400154, video: "https://youtube.com/shorts/IKCU9rRZAxw" },
-  { n: 23, ort: "Ziegenmarkt", adresse: "Ziegenmarkt 11", lat: 53.632128, lon: 11.41994 }
+  { n: 23, ort: "Ziegenmarkt", adresse: "Ziegenmarkt 11", lat: 53.632128, lon: 11.41994, video: "https://youtube.com/shorts/DMUNCgU2_Z4" }
 ];
 // Wer spielt, steht hier verschleiert, damit weder Suchmaschinen noch ein flüchtiger Blick es vorab verraten.
 // Nicht von Hand ändern: `node werkzeug/act.mjs 4 "Name"` trägt einen Act ein.
